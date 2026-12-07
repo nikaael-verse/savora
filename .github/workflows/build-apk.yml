@@ -19,6 +19,8 @@ jobs:
       - run: npm install
       - run: npx cap add android
       - run: npx cap sync android
+      - name: Generate App Icon
+        run: npx @capacitor/assets generate --android   
       - name: Build debug APK (tanpa keystore)
         if: env.HAS_KEY == ''
         run: cd android && ./gradlew assembleDebug
